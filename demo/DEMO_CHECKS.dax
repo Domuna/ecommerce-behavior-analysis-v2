@@ -1,0 +1,10 @@
+EVALUATE
+ROW(
+ "Sample PV", IF([样本整窗 PV]=359000, "PASS", "FAIL"),
+ "Date slicer", IF(CALCULATE([样本 DAU],TREATAS({DATE(2025,4,4)},DimDate[day_bj]))=3970 && CALCULATE([样本整窗 PV],TREATAS({DATE(2025,4,4)},DimDate[day_bj]))=359000, "PASS", "FAIL"),
+ "Funnel", IF([整窗合格浏览用户]=6210 && [整窗后续意向用户]=2190 && [整窗严格购买用户]=535, "PASS", "FAIL"),
+ "Retention BLANK", IF(ISBLANK(CALCULATE([D1 留存率],TREATAS({DATE(2025,4,9)},DimDate[day_bj]))), "PASS", "FAIL"),
+ "RF", IF([RF 买家合计]=1720, "PASS", "FAIL"),
+ "Candidate", IF([高曝光比较池]=14 && [候选品类数]=4, "PASS", "FAIL"),
+ "Category link", IF(CALCULATE(COUNTROWS(CategoryItemWindowTop),TREATAS({910000101},DimCategory[category_id]))=3,"PASS","FAIL")
+)

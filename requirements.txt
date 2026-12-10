@@ -1,0 +1,32 @@
+# Reproduced on Windows x64 with CPython 3.13.5.
+# Direct dependencies and their transitive versions for this baseline.
+annotated-types==0.6.0
+anyio==4.7.0
+certifi==2025.10.5
+cffi==2.0.0
+colorama==0.4.6
+cryptography==46.0.7
+distro==1.9.0
+greenlet==3.1.1
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.7
+jiter==0.15.0
+numpy==2.1.3
+openai==2.38.0
+pandas==2.2.3
+pyarrow==19.0.0
+pycparser==2.21
+pydantic==2.10.3
+pydantic-core==2.27.1
+PyMySQL[rsa]==1.1.3
+python-dateutil==2.9.0.post0
+python-dotenv==1.1.0
+pytz==2024.1
+six==1.17.0
+sniffio==1.3.0
+SQLAlchemy==2.0.39
+tqdm==4.67.1
+typing-extensions==4.15.0
+tzdata==2025.2

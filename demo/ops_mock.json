@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "prompt_version": "ops-analysis-v1",
+  "mode": "mock",
+  "model": "local-mock-v1",
+  "timestamp_bj": "2026-12-10T10:54:52.322497+08:00",
+  "data": {
+    "origin": "synthetic",
+    "snapshot_id": "synthetic-phase05-v1",
+    "scope": "synthetic_aggregate_fixture",
+    "start_date_bj": "2025-04-01",
+    "end_date_bj_exclusive": "2025-04-10",
+    "denominator": "distinct users with any behavior in the category",
+    "baseline": "median buyer share of eligible categories, unweighted",
+    "comparison": {
+      "baseline_categories": 5,
+      "baseline_median": "0.0625",
+      "cutoff_rate": "0.03125",
+      "pv_min": 5000,
+      "active_uv_min": 1000,
+      "baseline_fraction": "0.5"
+    },
+    "candidate_count": 2,
+    "pool_availability": "all_rows",
+    "source_read_seconds": 0,
+    "sql_sha256": null,
+    "selection": "lowest buyer share, highest PV among remaining candidates, then ascending buyer share"
+  },
+  "status": "complete",
+  "api_calls": 0,
+  "api_call_limit": 0,
+  "output_token_limit": null,
+  "elapsed_seconds": 0.0387,
+  "results": [
+    {
+      "candidate_ref": "C01",
+      "category_id": 1,
+      "selection_reason": "购买用户比率最低",
+      "candidate_metrics": {
+        "pv": 6200,
+        "buy": 27,
+        "active_uv": 1600,
+        "buyer_uv": 24,
+        "purchase_user_rate": "0.015"
+      },
+      "comparison": {
+        "baseline_categories": 5,
+        "baseline_median": "0.0625",
+        "cutoff_rate": "0.03125",
+        "pv_min": 5000,
+        "active_uv_min": 1000,
+        "baseline_fraction": "0.5"
+      },
+      "status": "cache_hit",
+      "attempts": [],
+      "analysis": {
+        "verified_facts": [
+          {
+            "metric": "pv",
+            "value": "6200",
+            "evidence_field": "candidate_metrics.pv"
+          },
+          {
+            "metric": "buy",
+            "value": "27",
+            "evidence_field": "candidate_metrics.buy"
+          },
+          {
+            "metric": "buyer_uv",
+            "value": "24",
+            "evidence_field": "candidate_metrics.buyer_uv"
+          },
+          {
+            "metric": "active_uv",
+            "value": "1600",
+            "evidence_field": "candidate_metrics.active_uv"
+          },
+          {
+            "metric": "purchase_user_rate",
+            "value": "0.015",
+            "evidence_field": "candidate_metrics.purchase_user_rate"
+          },
+          {
+            "metric": "baseline_median",
+            "value": "0.0625",
+            "evidence_field": "comparison.baseline_median"
+          },
+          {
+            "metric": "cutoff_rate",
+            "value": "0.03125",
+            "evidence_field": "comparison.cutoff_rate"
+          }
+        ],
+        "possible_causes": [
+          {
+            "plan_id": "measurement",
+            "cause": "购买埋点覆盖或统计口径可能与其他品类不同。",
+            "evidence": [
+              "purchase_user_rate",
+              "baseline_median"
+            ]
+          },
+          {
+            "plan_id": "product_info",
+            "cause": "商品信息与浏览者需求可能不够匹配，现有日志无法区分。",
+            "evidence": [
+              "purchase_user_rate",
+              "baseline_median"
+            ]
+          }
+        ],
+        "hypotheses_to_test": [
+          {
+            "plan_id": "measurement",
+            "data": "购买事件采集覆盖、事件链路日志和可匿名对账的业务侧去重计数。",
+            "method": "按同一窗口与去重规则进行链路核对，检查漏报及异常重复。"
+          },
+          {
+            "plan_id": "product_info",
+            "data": "商品页版本、展示内容、同商品行为序列与分流记录。",
+            "method": "在可比流量下核查页面版本差异，预先确定样本量和严格路径定义。"
+          }
+        ],
+        "actions": [
+          {
+            "plan_id": "measurement",
+            "action": "先核对分母及购买事件采集，确认差异后再启动运营试验。",
+            "evaluation": "主指标为事件采集对账差异率，护栏为起止时间及去重口径一致性。"
+          },
+          {
+            "plan_id": "product_info",
+            "action": "确认信息差异后，先选一组商品测试规格、使用场景或商品说明改版。",
+            "evaluation": "主指标为同商品有序浏览后购买率，护栏为样本支持度。"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_ref": "C02",
+      "category_id": 2,
+      "selection_reason": "剩余候选中 PV 最高",
+      "candidate_metrics": {
+        "pv": 24500,
+        "buy": 143,
+        "active_uv": 5000,
+        "buyer_uv": 125,
+        "purchase_user_rate": "0.025"
+      },
+      "comparison": {
+        "baseline_categories": 5,
+        "baseline_median": "0.0625",
+        "cutoff_rate": "0.03125",
+        "pv_min": 5000,
+        "active_uv_min": 1000,
+        "baseline_fraction": "0.5"
+      },
+      "status": "cache_hit",
+      "attempts": [],
+      "analysis": {
+        "verified_facts": [
+          {
+            "metric": "pv",
+            "value": "24500",
+            "evidence_field": "candidate_metrics.pv"
+          },
+          {
+            "metric": "buy",
+            "value": "143",
+            "evidence_field": "candidate_metrics.buy"
+          },
+          {
+            "metric": "buyer_uv",
+            "value": "125",
+            "evidence_field": "candidate_metrics.buyer_uv"
+          },
+          {
+            "metric": "active_uv",
+            "value": "5000",
+            "evidence_field": "candidate_metrics.active_uv"
+          },
+          {
+            "metric": "purchase_user_rate",
+            "value": "0.025",
+            "evidence_field": "candidate_metrics.purchase_user_rate"
+          },
+          {
+            "metric": "baseline_median",
+            "value": "0.0625",
+            "evidence_field": "comparison.baseline_median"
+          },
+          {
+            "metric": "cutoff_rate",
+            "value": "0.03125",
+            "evidence_field": "comparison.cutoff_rate"
+          }
+        ],
+        "possible_causes": [
+          {
+            "plan_id": "measurement",
+            "cause": "购买埋点覆盖或统计口径可能与其他品类不同。",
+            "evidence": [
+              "purchase_user_rate",
+              "baseline_median"
+            ]
+          },
+          {
+            "plan_id": "product_info",
+            "cause": "商品信息与浏览者需求可能不够匹配，现有日志无法区分。",
+            "evidence": [
+              "purchase_user_rate",
+              "baseline_median"
+            ]
+          }
+        ],
+        "hypotheses_to_test": [
+          {
+            "plan_id": "measurement",
+            "data": "购买事件采集覆盖、事件链路日志和可匿名对账的业务侧去重计数。",
+            "method": "按同一窗口与去重规则进行链路核对，检查漏报及异常重复。"
+          },
+          {
+            "plan_id": "product_info",
+            "data": "商品页版本、展示内容、同商品行为序列与分流记录。",
+            "method": "在可比流量下核查页面版本差异，预先确定样本量和严格路径定义。"
+          }
+        ],
+        "actions": [
+          {
+            "plan_id": "measurement",
+            "action": "先核对分母及购买事件采集，确认差异后再启动运营试验。",
+            "evaluation": "主指标为事件采集对账差异率，护栏为起止时间及去重口径一致性。"
+          },
+          {
+            "plan_id": "product_info",
+            "action": "确认信息差异后，先选一组商品测试规格、使用场景或商品说明改版。",
+            "evaluation": "主指标为同商品有序浏览后购买率，护栏为样本支持度。"
+          }
+        ]
+      }
+    }
+  ]
+}

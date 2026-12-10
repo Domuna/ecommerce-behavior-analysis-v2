@@ -1,0 +1,141 @@
+{
+  "$defs": {
+    "Cause": {
+      "additionalProperties": false,
+      "properties": {
+        "plan_id": {
+          "enum": [
+            "traffic_mix",
+            "product_info",
+            "offer_friction",
+            "availability",
+            "measurement"
+          ],
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "enum": [
+              "pv",
+              "buy",
+              "buyer_uv",
+              "active_uv",
+              "purchase_user_rate",
+              "baseline_median",
+              "cutoff_rate"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "plan_id",
+        "evidence"
+      ],
+      "title": "Cause",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "enum": [
+            "pv",
+            "buy",
+            "buyer_uv",
+            "active_uv",
+            "purchase_user_rate",
+            "baseline_median",
+            "cutoff_rate"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "value": {
+          "pattern": "^(0|[1-9][0-9]{0,19})(\\.[0-9]{1,30})?$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "value"
+      ],
+      "title": "Fact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_ref": {
+      "pattern": "^C0[1-3]$",
+      "title": "Candidate Ref",
+      "type": "string"
+    },
+    "verified_facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "maxItems": 7,
+      "minItems": 7,
+      "title": "Verified Facts",
+      "type": "array"
+    },
+    "possible_causes": {
+      "items": {
+        "$ref": "#/$defs/Cause"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Possible Causes",
+      "type": "array"
+    },
+    "hypotheses_to_test": {
+      "items": {
+        "enum": [
+          "traffic_mix",
+          "product_info",
+          "offer_friction",
+          "availability",
+          "measurement"
+        ],
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Hypotheses To Test",
+      "type": "array"
+    },
+    "actions": {
+      "items": {
+        "enum": [
+          "traffic_mix",
+          "product_info",
+          "offer_friction",
+          "availability",
+          "measurement"
+        ],
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Actions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "candidate_ref",
+    "verified_facts",
+    "possible_causes",
+    "hypotheses_to_test",
+    "actions"
+  ],
+  "title": "Diagnosis",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
